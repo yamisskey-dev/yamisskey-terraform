@@ -232,7 +232,7 @@ resource "proxmox_virtual_environment_vm" "ctfd" {
     }
   }
 
-  on_boot = false # On-demand: start for CTF events
+  on_boot = true
 
   lifecycle {
     prevent_destroy = true
