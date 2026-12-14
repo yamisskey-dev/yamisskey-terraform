@@ -107,6 +107,11 @@ resource "proxmox_virtual_environment_vm" "opnsense" {
   on_boot = true
   started = false # Don't auto-start, manual install required
 
+  startup {
+    order    = 1
+    up_delay = 60 # 他の VM より先に OPNsense のネットワークを上げる
+  }
+
   lifecycle {
     prevent_destroy = true
     ignore_changes = [
@@ -172,6 +177,10 @@ resource "proxmox_virtual_environment_vm" "tpot" {
 
   on_boot = true
 
+  startup {
+    order = 2
+  }
+
   lifecycle {
     prevent_destroy = true
     ignore_changes = [
@@ -233,6 +242,10 @@ resource "proxmox_virtual_environment_vm" "ctfd" {
   }
 
   on_boot = true
+
+  startup {
+    order = 2
+  }
 
   lifecycle {
     prevent_destroy = true
@@ -302,6 +315,10 @@ resource "proxmox_virtual_environment_vm" "openclaw" {
   }
 
   on_boot = true
+
+  startup {
+    order = 2
+  }
 
   lifecycle {
     prevent_destroy = true
@@ -422,6 +439,10 @@ resource "proxmox_virtual_environment_vm" "haos" {
   machine = "q35"
 
   on_boot = true
+
+  startup {
+    order = 2
+  }
 
   lifecycle {
     prevent_destroy = true
